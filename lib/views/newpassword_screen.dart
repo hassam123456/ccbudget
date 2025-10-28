@@ -1,0 +1,144 @@
+import 'package:cc_budget/controller/authentictionController.dart';
+import 'package:cc_budget/views/components.dart/circularprogressindicator.dart';
+import 'package:cc_budget/views/components.dart/reusbalecomponents.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+
+class NewPasswordScreen extends StatefulWidget {
+  const NewPasswordScreen({super.key});
+
+  @override
+  State<NewPasswordScreen> createState() => _NewPasswordScreenState();
+}
+
+class _NewPasswordScreenState extends State<NewPasswordScreen> {
+  final authenticatecontroller =
+      Get.put(AuthenticationController(authRepo: Get.find()));
+  final newpassformKey = GlobalKey<FormState>();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          centerTitle: true,
+          title: Image.asset(
+            "assets/images/logo.png",
+            height: 20.h,
+            width: 40.w,
+          ),
+          leading: Padding(
+              padding: const EdgeInsets.only(left: 20),
+              child: GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: const CircleAvatar(
+                  backgroundColor: Color(0xffE8E8E8),
+                  radius: 18,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 7),
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              )),
+        ),
+        body: Padding(
+          padding:
+              const EdgeInsets.only(top: 16, bottom: 16, right: 26, left: 26),
+          child: Form(
+            key: newpassformKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Enter A New Password",
+                  style:
+                      TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(
+                  height: 5.h,
+                ),
+                customtextfieldtitles(
+                    title: "New password", textcolor: const Color(0xff868686)),
+                SizedBox(
+                  height: 1.h,
+                ),
+                Obx(
+                  () => SizedBox(
+                    // height: 5.h,
+                    child: TextFormField(
+                      onChanged: (value) {
+                        if (value.isNotEmpty) {
+                          newpassformKey.currentState!.validate();
+                        }
+                      },
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter new password';
+                        }
+                        if (value.length < 6) {
+                          return 'Password must be at least 6 characters long';
+                        }
+                        final RegExp regex =
+                            RegExp(r'^(?=.*[A-Z])(?=.*\d).{6,}$');
+                        if (!regex.hasMatch(value)) {
+                          return 'Password must contain at least one uppercase letter and one digit';
+                        }
+                        return null;
+                      },
+                      controller:
+                          authenticatecontroller.newpasswordcontroller.value,
+                      obscureText:
+                          !authenticatecontroller.isnewpasswordVisible.value,
+                      decoration: InputDecoration(
+                          contentPadding: const EdgeInsets.all(8),
+                          border: OutlineInputBorder(
+                            borderSide:
+                                const BorderSide(color: Color(0xffE0E0E0)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide:
+                                const BorderSide(color: Color(0xffE0E0E0)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide:
+                                const BorderSide(color: Color(0xffE0E0E0)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          fillColor: Colors.white,
+                          hintText: "Enter your new password",
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              authenticatecontroller.isnewpasswordVisible.value
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              color: const Color(0xffADADAD),
+                            ),
+                            onPressed:
+                                authenticatecontroller.newPasswordVisibility,
+                          ),
+                          hintStyle: const TextStyle(color: Color(0xff828282))),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 2.h,
+                ),
+                Obx(() => authenticatecontroller.resetpasswordloading.value
+                    ? Center(child: customcircularlprogressindicator())
+                    : custombutton(() {
+                        if (newpassformKey.currentState!.validate()) {
+                          authenticatecontroller.resetpassword();
+                        }
+                      }, "Change"))
+              ],
+            ),
+          ),
+        ));
+  }
+}

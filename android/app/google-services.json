@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "467911975400",
+    "project_id": "ccbudget-981c5",
+    "storage_bucket": "ccbudget-981c5.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467911975400:android:a1b80b59f648ae9c43445d",
+        "android_client_info": {
+          "package_name": "com.mobileapp.ccbudget"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "467911975400-omegu1elu1g0serefd8koe04qon98dia.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mobileapp.ccbudget",
+            "certificate_hash": "72cade0a1f27bfdb22cbb29eb577b2760180b6ec"
+          }
+        },
+        {
+          "client_id": "467911975400-utthlokr3417gkmt5d4h6m5g4ipab09p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mobileapp.ccbudget",
+            "certificate_hash": "7b378c9e0ea8df41ba572fc6890e1a3b4f70df5a"
+          }
+        },
+        {
+          "client_id": "467911975400-uk9l6fhf8sga42d43pnrfj00piojtt08.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWOyAUw_xCZV-XItUxp_WerJZ6voovOWU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "467911975400-uk9l6fhf8sga42d43pnrfj00piojtt08.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "467911975400-vchlv550ufl0fbvkq0bp8gi0qp9f6416.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mobileapp.ccbudget"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
